@@ -1,0 +1,9 @@
+[submodule "hdr-agent-workspace"]
+	path = hdr-agent-workspace
+	url = https://github.com/emptyncrypt-hue/hdr-agent-workspace.git
+[submodule "ffc-agent-workspace"]
+	path = ffc-agent-workspace
+	url = https://github.com/emptyncrypt-hue/ffc-agent-workspace.git
+[submodule "t-digest-agent-workspace"]
+	path = t-digest-agent-workspace
+	url = https://github.com/emptyncrypt-hue/t-digest-agent-workspace.git
