@@ -1,0 +1,23 @@
+# compiled benchmarks
+misc/benchmarks/*/bench
+misc/benchmarks/*/bench_*
+misc/benchmarks/common/clock_estimate
+*.o
+*.dSYM/
+.DS_Store
+# link-check output
+link-report.md
+links.json
+misc/benchmarks/*/results/quick-*
+misc/benchmarks/*/*.s
+__pycache__/
+# MCP server environments and builds
+misc/mcp/.venv/
+misc/mcp/dist/
+misc/mcp/uv.lock
+.pytest_cache/
+# website build output
+misc/site/build/
+misc/site/dist/
+misc/site/test-results/
+misc/site/*.egg-info/
