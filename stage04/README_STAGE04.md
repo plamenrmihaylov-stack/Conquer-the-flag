@@ -89,10 +89,10 @@ Error Rate:         0% ✓
 ## 🎯 All Documentation Keeps Previous Stages Intact
 
 ✅ **All 71.8 KB from Stages 1-3 preserved:**
-- REDIS_FFC_BENCHMARK_REPORT.md (21 KB)
-- redis_ffc_benchmark_interactive.html (23 KB)
-- BENCHMARK_INDEX.md (6 KB)
-- DEPLOYMENT_GUIDE.md (8 KB)
+- `../REDIS_FFC_BENCHMARK_REPORT.md` (21 KB)
+- `../redis_ffc_benchmark_interactive.html` (23 KB)
+- `../BENCHMARK_INDEX.md` (6 KB)
+- `../DEPLOYMENT_GUIDE.md` (8 KB)
 - PROJECT_SUMMARY.txt (11 KB)
 - Plus additional deployment documentation
 
@@ -249,8 +249,10 @@ Status: 🔄 PUSHING TO GITHUB (in progress)
 
 ### For Quick Start (5 minutes)
 1. Read: `STAGE04_NAVIGATION.md`
-2. Run: `python3 benchmark.py`
-3. Review: Performance results
+2. Ensure the FFC source tree is available under `stage04/ffc`; it is not
+   included on `main`.
+3. From the repository root, run `cd stage04 && python3 benchmark.py`.
+4. Review the new run output; values in this document are historical reports.
 
 ### For Technical Deep Dive (30 minutes)
 1. Read: `Stage04.md` (environment & build)

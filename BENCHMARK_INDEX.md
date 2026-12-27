@@ -2,6 +2,9 @@
 
 Welcome to the comprehensive performance analysis of the **Fast Floating-point Converter (FFC)** for Redis, part of the **Conquer-the-flag Performance Engineering** project.
 
+Stage04 documentation and benchmark source are organized in the
+[stage04 folder](./stage04/README_STAGE04.md).
+
 ## 📈 Reports Available
 
 ### 1. **Detailed Markdown Report**

@@ -312,7 +312,7 @@ PERFORMANCE_PROFILE.txt   - CPU profiling summary
 ### 10.1 Clean Build from Source
 
 ```bash
-cd ffc-agent-workspace
+cd stage04
 python3 benchmark.py
 ```
 

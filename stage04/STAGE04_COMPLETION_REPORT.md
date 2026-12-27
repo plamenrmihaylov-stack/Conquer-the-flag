@@ -389,7 +389,7 @@ git branch -vv
 ### For Running Benchmarks
 
 ```bash
-cd ffc-agent-workspace
+cd stage04
 python3 benchmark.py
 ```
 

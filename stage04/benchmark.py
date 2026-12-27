@@ -60,7 +60,7 @@ def main():
     print(f"  {output.strip()}")
     
     # Step 3: Create C benchmark
-    print_step(3, "Creating standalone C benchmark program")
+    print_step(3, "Preparing standalone C benchmark source")
     
     bench_prog = '''
 #define _DEFAULT_SOURCE
@@ -125,9 +125,12 @@ int main(void) {
 }
 '''
     
-    with open("bench_ffc.c", "w") as f:
-        f.write(bench_prog)
-    print("✅ Benchmark program created")
+    if not Path("bench_ffc.c").is_file():
+        with open("bench_ffc.c", "w") as f:
+            f.write(bench_prog)
+        print("✅ Benchmark program created")
+    else:
+        print("✅ Using checked-in benchmark source")
     
     # Step 4: Compile
     print_step(4, "Compiling benchmark")
@@ -149,11 +152,11 @@ int main(void) {
     # Step 6: Profile with perf
     print_step(6, "Profiling with perf (requires sudo)")
     
-    cmd = "echo '9012136907' | sudo -S perf record -o perf.data ./bench_ffc > /dev/null 2>&1"
+    cmd = "sudo -n perf record -o perf.data ./bench_ffc > /dev/null 2>&1"
     output, ret = run_cmd(cmd, shell=True)
     if ret == 0:
         print("✅ Perf profiling completed")
-        cmd2 = "sudo perf report --stdio --no-children 2>/dev/null | head -30"
+        cmd2 = "sudo -n perf report --stdio --no-children 2>/dev/null | head -30"
         output, _ = run_cmd(cmd2, shell=True)
         print("\n  Top hotspots:")
         for line in output.split('\n')[:10]:

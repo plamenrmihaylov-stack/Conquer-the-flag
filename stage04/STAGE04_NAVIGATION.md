@@ -46,8 +46,8 @@ This is a comprehensive **Redis FFC (Fast Floating-point Converter)** performanc
 |----------|---------|------------|
 | **[Stage04.md](Stage04.md)** | Comprehensive technical guide | Environment setup, build config, production readiness (11.6 KB) |
 | **[BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md)** | Detailed metrics & analysis | Performance data, statistical analysis, percentiles (9.6 KB) |
-| **[AGENTS.md](AGENTS.md)** | Execution framework documentation | Agent configuration, MCP protocols |
-| **[README.md](README.md)** | Project introduction | Overview and quick start guide |
+| **[Copilot Performance Agent](../.github/agents/copilot-performance.agent.md)** | Performance-agent instructions | Reproducible, evidence-based benchmarking |
+| **[Project README](../README.md)** | Project introduction | Overview and dashboard entry point |
 
 ### Implementation Files
 
@@ -65,8 +65,8 @@ This is a comprehensive **Redis FFC (Fast Floating-point Converter)** performanc
 ### Run Benchmarks
 
 ```bash
-# Navigate to workspace
-cd ffc-agent-workspace
+# Run from this directory after placing the FFC source tree in `./ffc`.
+cd stage04
 
 # Run automated benchmark suite
 python3 benchmark.py
@@ -335,7 +335,8 @@ Concurrency:        Single-threaded benchmark
 
 1. Review **Stage04.md** for detailed environment setup
 2. Check **BENCHMARK_RESULTS.md** for performance data
-3. Run `python3 benchmark.py` to validate setup
+3. From the repository root, run `cd stage04 && python3 benchmark.py` after
+   placing the FFC source tree in `stage04/ffc`.
 
 ### For Performance Optimization
 

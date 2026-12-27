@@ -1,34 +1,35 @@
 # Conquer the Flag
 
-A collection of performance-engineering workspaces and resources for
-benchmarking, profiling, and investigating CPU and data-structure performance.
+Performance engineering resources, benchmark documentation, and an interactive
+Redis FFC dashboard.
 
-## Explore
+## Interactive dashboard
 
-- [HDR agent workspace](https://github.com/emptyncrypt-hue/hdr-agent-workspace):
-  measured optimization of the C implementation of HdrHistogram.
-- [FFC agent workspace](https://github.com/emptyncrypt-hue/ffc-agent-workspace):
-  experiments with C and C++ floating-point parsers.
-- [t-digest agent workspace](https://github.com/emptyncrypt-hue/t-digest-agent-workspace):
-  performance and hardening work for the C t-digest implementation.
-- [CPU performance engineering](https://github.com/usamahz/cpu-performance-engineering):
-  a reading list and reproducible CPU benchmarks.
+Open [`redis_ffc_benchmark_interactive.html`](./redis_ffc_benchmark_interactive.html)
+in a browser to explore the charts. The repository also includes an `index.html`
+landing page for GitHub Pages. GitHub Pages is not enabled for this repository
+yet, so the site URL is not currently live.
 
-See the [project guide](docs/projects.md) for profiling tools and how the
-workspaces are organized.
+## Stage04 benchmark files
 
-## Repository branches
+Stage04 reports, source, and scripts are grouped under
+[`stage04/`](./stage04/README_STAGE04.md). Start with the
+[Stage04 navigation guide](./stage04/STAGE04_NAVIGATION.md). The benchmark
+scripts depend on an FFC source checkout and profiling tools; read their setup
+requirements before running them.
 
-The `main` branch contains this overview. The
-[`emptyncrypt-hue-conquer-the-flag-game` branch](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/tree/emptyncrypt-hue-conquer-the-flag-game)
-contains the three agent workspaces as submodules and a snapshot of the CPU
-performance project. Those files are not on `main`.
+Historical benchmark numbers in reports are reported results, not independently
+verified by this repository's landing page. Review the methodology and
+environment before relying on them.
 
-To clone the workspace branch with its submodules:
+## Other performance resources
 
-```sh
-git clone --recurse-submodules --branch emptyncrypt-hue-conquer-the-flag-game https://github.com/plamenrmihaylov-stack/Conquer-the-flag.git
-```
+- [HDR agent workspace](https://github.com/emptyncrypt-hue/hdr-agent-workspace)
+- [FFC agent workspace](https://github.com/emptyncrypt-hue/ffc-agent-workspace)
+- [t-digest agent workspace](https://github.com/emptyncrypt-hue/t-digest-agent-workspace)
+- [CPU performance engineering reading list](https://github.com/usamahz/cpu-performance-engineering)
+- [Project guide](./docs/projects.md)
 
-On Windows, Git's `core.longpaths` setting may be needed for files with long
-paths. See the [project guide](docs/projects.md) for details.
+The three agent workspaces are linked as submodules on the
+[`emptyncrypt-hue-conquer-the-flag-game` branch](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/tree/emptyncrypt-hue-conquer-the-flag-game);
+they are not submodules on `main`.
