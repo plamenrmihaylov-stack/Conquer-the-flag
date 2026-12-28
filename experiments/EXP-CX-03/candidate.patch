@@ -1,0 +1,15 @@
+diff --git a/src/ffc.h b/src/ffc.h
+index d13c12a..d7e178e 100644
+--- a/src/ffc.h
++++ b/src/ffc.h
+@@ -176,8 +176,8 @@ ffc_adjusted_mantissa ffc_compute_float(int64_t q, uint64_t w, ffc_value_kind vk
+     }
+   }
+ 
+-  answer.mantissa += (answer.mantissa & 1); // round up
+-  answer.mantissa >>= 1;
++  // After tie correction, round up on odd values. At most 54 bits before addition.
++  answer.mantissa = (answer.mantissa + 1) >> 1;
+   if (answer.mantissa >= ((uint64_t)(2) << ffc_const(vk, MANTISSA_EXPLICIT_BITS))) {
+     answer.mantissa = ((uint64_t)(1) << ffc_const(vk, MANTISSA_EXPLICIT_BITS));
+     answer.power2++; // undo previous addition

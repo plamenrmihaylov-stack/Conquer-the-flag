@@ -1,0 +1,13 @@
+{
+  "cpu": 3,
+  "dataset": "random",
+  "sha256": {
+    "baseline": "b3b443b96b687c48b19ee91e38735655d94196cba8b00269c7de5f2d28066f14",
+    "candidate": "b3b443b96b687c48b19ee91e38735655d94196cba8b00269c7de5f2d28066f14"
+  },
+  "status": "unavailable",
+  "event": "cycles:u",
+  "captures": [],
+  "perf": "perf version 7.0.14",
+  "reason": "cycles:u probe failed, see probe.txt"
+}
