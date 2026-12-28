@@ -12,6 +12,7 @@ data-structure performance.
 
 - [Performance baseline and latest validation status](baseline.md)
 - [Three-stage checks](Stage05/SEQUENCE.md) and [multi-day validation](Stage05/DAILY.md)
+- [Stage05 TMA noise and anomaly screening](Stage05/TMA.md)
 - [Benchmark agent guide](BENCH_AGENT.md) and [companion FFC workspace documentation patch](docs/ffc-workspace-guidance.patch)
 
 - **[Stage04 benchmark package](./stage04/README_STAGE04.md)** — reports,
