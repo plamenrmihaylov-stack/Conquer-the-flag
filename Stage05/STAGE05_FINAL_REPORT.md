@@ -2,7 +2,9 @@
 
 **Test date** 2026-12-27 · **Reconciled** 2026-12-28
 
-**One performance criterion failed.** At 100 million operations, throughput varied by 6.30% across three runs, exceeding the 5% limit. Every workload stayed within the 20% limit on mean throughput loss. The largest loss was 13.82% at one billion operations. The available evidence does not establish parser accuracy or production readiness.
+**Follow-up:** The [checked run on December 28](CHECKED_RUN.md) passed both limits at all four workloads under a revised protocol.
+
+**One historical performance criterion failed.** At 100 million operations, throughput varied by 6.30% across three runs, exceeding the 5% limit. Every workload stayed within the 20% limit on mean throughput loss. The largest loss was 13.82% at one billion operations. The available evidence does not establish parser accuracy or production readiness.
 
 ## Throughput
 

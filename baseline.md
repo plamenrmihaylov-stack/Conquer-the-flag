@@ -1,5 +1,22 @@
 # Redis FFC performance baseline
 
+## Stage05 checked stress test · 2026-12-28
+
+**All four workloads passed** the 5% sample coefficient of variation (CV) limit and the 20% mean throughput loss limit. The reference was 41.35 million operations/s at one million operations. Loss uses the unrounded reference mean.
+
+| Operations per run | Mean million ops/s | Sample CV | Throughput loss | Verdict |
+|---|---:|---:|---:|---|
+| 1 million | 41.35 | 0.54% | 0.00% | Pass |
+| 10 million | 40.56 | 0.97% | 1.91% | Pass |
+| 100 million | 40.64 | 0.37% | 1.71% | Pass |
+| 1 billion | 40.58 | 0.34% | 1.86% | Pass |
+
+The 12 measured runs covered 3,333,000,000 operations on an Intel Core 3 100U under WSL2, pinned to CPU 3 with GCC 15.2 and ffc `ff899f5`. Each workload had a separate 10-million-operation warmup followed by three measured trials. The runner checks parser status, full input consumption and the value of each parse against a precomputed `strtod` reference for ten fixed strings.
+
+The 100-million workload recorded **0.37% CV** in this session. The [historical Stage05 test](#stage05-stress-test-reference) recorded 6.30% and failed. The revised runner adds validation, precomputes string lengths and uses a fixed warmup. These changes prevent attributing the difference to a parser speedup or concluding that variability is resolved across sessions.
+
+[Checked report](Stage05/CHECKED_RUN.md) · [Raw trials and hashes](Stage05/stress_test_results/checked-20261228/results.json) · [Runner](Stage05/validated.py) · [C source](Stage05/validated.c) · [Tests](Stage05/test_validated.py)
+
 ## CX-04 parser throughput · 2026-12-28
 
 FFC led on mesh in 17 of 18 runs. The median paired advantage was **5.37%**. On random, fast_float led in 17 of 18 runs. Canada had the smallest median gap.
@@ -118,7 +135,7 @@ Operations per run   Sample CV
 
 ## Measurement limitations
 
-The [reconciled Stage05 report](Stage05/STAGE05_FINAL_REPORT.md) confirms
+For the December 27 protocol, the [reconciled Stage05 report](Stage05/STAGE05_FINAL_REPORT.md) confirms
 the 37.45 million operations/s baseline. Only the 100-million workload exceeded
 the 5% sample coefficient of variation limit. All mean throughput losses stayed
 within 20%. The runner used throughput as a checksum, so successful completion
