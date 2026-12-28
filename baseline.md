@@ -1,8 +1,37 @@
 # Redis FFC performance baseline
 
-Historical results reported on **2026-12-27**. These are not new measurements
-or production guarantees. Compare future measurements only with the same
-workload, build, hardware, and measurement method.
+## CX-04 parser throughput · 2026-12-28
+
+FFC led on mesh in 17 of 18 runs. The median paired advantage was **5.37%**. On random, fast_float led in 17 of 18 runs. Canada had the smallest median gap.
+
+The study recorded 108 measurements from 18 runs of one executable on an Intel Core 3 100U, x86_64 WSL2, pinned to CPU 3. GCC 15.2 Release used `-O3 -march=native -DFFC_ROUNDS_TO_NEAREST`. Parser revisions were ffc `ff899f5` and fast_float `46b2fba`. The control uses the first fastfloat row (char input).
+
+| Dataset | Parser | Median MB/s | Million floats/s | A/A spread % | Late vs early % |
+|---|---|---:|---:|---:|---:|
+| random | ffc | 2468.0 | 117.63 | 24.58 | -16.01 |
+| random | fastfloat | 2761.9 | 131.64 | 28.42 | -9.59 |
+| canada | ffc | 2088.0 | 119.99 | 14.59 | -11.53 |
+| canada | fastfloat | 2106.1 | 121.03 | 17.30 | -11.45 |
+| mesh | ffc | 2010.3 | 273.86 | 21.65 | -12.66 |
+| mesh | fastfloat | 1896.4 | 258.35 | 14.45 | -12.67 |
+
+The paired difference is the median of `100 × (ffc / fastfloat − 1)` calculated within each run. Positive values favor FFC.
+
+| Dataset | Median paired ffc difference | Range % | Runs with ffc ahead |
+|---|---:|---:|---:|
+| random | -10.52% | -16.02–1.42 | 1/18 |
+| canada | -3.67% | -6.79–5.69 | 3/18 |
+| mesh | +5.37% | -2.59–9.07 | 17/18 |
+
+**Stability matters.** A/A spread is the range divided by the median, expressed as a percentage. Late vs early compares the final six runs with the first six. Both parsers slowed on every dataset. Random FFC spread reached 24.58% across all runs, although one three-run block measured just 1.06%. Measure a fresh A/A floor for each candidate session. Hardware cycle counters were unavailable, so the cause of the slowdown remains unknown.
+
+[Run chart](experiments/EXP-CX-04/throughput.svg) · [CSV](experiments/EXP-CX-04/runs.csv) · [Raw logs](experiments/EXP-CX-04/bench-results/) · [Method and reproduction](experiments/EXP-CX-04/README.md)
+
+The [three-run CX-02 baseline](experiments/EXP-CX-02/baseline.md) and [CX-03 candidate review](experiments/EXP-CX-03/report.md) remain available. CX-03 used identical executables and demonstrated no optimization gain.
+
+## Historical benchmarks · 2026-12-27
+
+Stage04 and Stage05 used different workloads and harnesses from CX-04. Keep their operations-per-second results separate from the parser measurements above.
 
 | Stage | Workload | Reported mean throughput | Scope |
 | --- | --- | ---: | --- |
