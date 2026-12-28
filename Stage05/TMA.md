@@ -32,3 +32,28 @@ For each CPU and measured metric, including dotted children, the report gives th
 Exit 0 means no flags, 1 requests review for spikes, collector markers or short series, and 2 indicates invalid input. Retain the output with the export checksum, tool revision, exact command, binary hash, CPU affinity, SMT state, workload and duration. The script runs offline and leaves the scheduled timing tests unchanged.
 
 The cpu-perf library_status check reported d347f68e430b and 247/291 indexed sources. The ask query included the failed cycles probe and GCC flags. The response surfaced pmu-tools. The screen uses the installed topdown-profiler 0.3.3 transfer schema and locally chosen diagnostic thresholds. Synthetic test fixtures are excluded from the measurement record.
+
+## Intel Linux capture workflow
+
+Both WSL2 probes failed on December 28, 2026. See [CPU 3](tma-probes/cpu3/status.json) and [CPU 4](tma-probes/cpu4/status.json). Windows 11 Pro build 26300, WSL 3.0.5.0, Linux 6.18.58.1 and perf 7.0.14 were checked. The guest exposes neither arch_perfmon nor a CPU PMU. Windows WPR lists native host counters, which cannot be attributed to this Linux benchmark from the available evidence. No kernel permissions or virtualization settings were changed.
+
+Run the following from the project root on a PMU-enabled Intel Linux host. Provide perf, taskset, pmu-tools with toplev.py on PATH, uv and the FFC checkout. Start with a fresh private output directory. The probe returns 3 for missing counters. Success at this step establishes cycles access only.
+
+```bash
+python3 Stage05/capture_tma.py --cpu 4 --out probe-4
+```
+
+After a successful probe, use the exact checked binary and metadata from a validation stage on that host. If validated.py has already removed the temporary binary, rebuild with its recorded compiler and flags. The collector checks the executable hash, C source, CPU model and core against the reference before collecting. Do not mix machines or rebuilds in a comparison.
+
+```bash
+gcc -O3 -march=native -DFFC_ROUNDS_TO_NEAREST -std=c99 -D_POSIX_C_SOURCE=200809L \
+  -I "$FFC_DIR" Stage05/validated.c -o stress -lm
+uv run --no-project --with topdown-profiler==0.3.3 python Stage05/capture_tma.py \
+  --cpu 4 --binary ./stress --reference "$STAGE_RESULTS_JSON" --out capture-4
+```
+
+On hybrid CPUs set --group core or --group atom according to the verified PMU type of the selected CPU. Collect separately for CPU 3. The Intel runner in topdown-profiler 0.3.3 selects CPU 0 when supplied PIDs. This script builds the command with explicit -C and no PID, records the affinity inside the taskset wrapper, and measures one logical CPU, including competing work. It requests level 2 at one-second intervals over the fixed warmup and three checked billion-operation trials. This separate run cannot explain individual historical short-trial spikes.
+
+Inspect status.json, affinity.txt, stdout, stderr, export.json and noise.json. A screen with no flags returns 0, review returns 1, invalid windows return 2 and unavailable or unsuccessful collection returns 3. Inspect raw stderr for multiplexing and tool warnings before accepting any interpretation. Keep private paths and raw data local. The scheduled daily jobs do not launch this collector.
+
+The installed library passed an integration test with synthetic CSV and a simulated command. Live collection still requires hardware verification. The cpu-perf follow-up ask included both perf errors, kernel and WSL versions. It surfaced pmu-tools and the Linux perf tutorial. The direct device checks establish the current blocker.
