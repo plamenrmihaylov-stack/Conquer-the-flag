@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import statistics
@@ -34,6 +35,23 @@ def summarize(rows):
     return results
 
 
+PROTOCOL = 'same-process-v2'
+
+
+def parse_block(level, output):
+    lines = output.splitlines()
+    if len(lines) != 4:
+        raise ValueError('expected one warmup and three timings')
+    rows = []
+    for i, line in enumerate(lines):
+        ns, cpu_ns, total = line.split()
+        if min(int(ns), int(cpu_ns)) <= 0 or not math.isfinite(float(total)):
+            raise ValueError('invalid duration or sum')
+        rows.append(dict(operations=level if i else 10_000_000, level=level, trial=i,
+                         ns=int(ns), cpu_ns=int(cpu_ns), sum=total))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ffc', required=True, type=Path)
@@ -48,7 +66,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / 'stress'
         subprocess.run(['gcc', *FLAGS, '-I', args.ffc, src, '-o', exe, '-lm'], check=True)
-        data = dict(cpu=cpu, core=args.cpu, flags=FLAGS, compiler=subprocess.check_output(
+        data = dict(protocol=PROTOCOL, cpu=cpu, core=args.cpu, flags=FLAGS, compiler=subprocess.check_output(
             ['gcc', '--version'], text=True).splitlines()[0], source=digest(src),
             header=digest(args.ffc / 'ffc.h'), binary=digest(exe), start_utc=time.strftime(
                 '%Y-%m-%dT%H:%M:%SZ', time.gmtime()), load=os.getloadavg(), trials=[], status='incomplete')
@@ -59,15 +77,12 @@ def main():
 
         save()
         for n in LEVELS:
-            # Same warmup for every level. No measured trial is discarded.
-            for i in range(4):
-                size = n if i else 10_000_000
-                ns, total = subprocess.check_output([exe, str(size)], timeout=600, text=True).split()
-                if int(ns) <= 0:
-                    raise ValueError('invalid duration')
-                data['trials'].append(dict(operations=size, level=n, trial=i, ns=int(ns), sum=total))
-                save()
-                print(n, i, round(size * 1000 / int(ns), 3), flush=True)
+            output = subprocess.check_output([exe, str(n)], timeout=1800, text=True)
+            rows = parse_block(n, output)
+            data['trials'].extend(rows)
+            save()
+            for row in rows:
+                print(n, row['trial'], round(row['operations'] * 1000 / row['ns'], 3), flush=True)
         data['summary'] = summarize([r for r in data['trials'] if r['trial']])
         ok = all(r['passed'] for r in data['summary'])
         data['status'] = 'pass' if ok else 'fail'

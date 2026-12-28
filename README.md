@@ -10,6 +10,10 @@ data-structure performance.
 
 ## Start here
 
+- [Performance baseline and latest validation status](baseline.md)
+- [Three-stage checks](Stage05/SEQUENCE.md) and [multi-day validation](Stage05/DAILY.md)
+- [Benchmark agent guide](BENCH_AGENT.md) and [companion FFC workspace documentation patch](docs/ffc-workspace-guidance.patch)
+
 - **[Stage04 benchmark package](./stage04/README_STAGE04.md)** — reports,
   benchmark source, and setup notes.
 - **[Benchmark report index](./BENCHMARK_INDEX.md)** — overview of the FFC

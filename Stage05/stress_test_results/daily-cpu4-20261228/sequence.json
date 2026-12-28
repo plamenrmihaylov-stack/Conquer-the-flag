@@ -1,0 +1,9 @@
+{
+  "stages": 1,
+  "gaps_seconds": [],
+  "status": "incomplete",
+  "scope": "partial",
+  "failed_workloads_by_stage": [
+    []
+  ]
+}

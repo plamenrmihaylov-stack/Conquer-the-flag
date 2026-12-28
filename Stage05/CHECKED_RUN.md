@@ -15,11 +15,13 @@ The loop checks status, input consumption and equality to precomputed strtod res
 
 ## Reproduce from the repository root
 
+This historical run used separate processes. The [current sequence](SEQUENCE.md) instead keeps all four timings for a workload in the same process.
+
 Use a fresh output directory, Linux, Python 3.10+, GCC and a tested FFC checkout containing ffc.h.
 
 ```bash
 python3 Stage05/test_validated.py
-python3 Stage05/validated.py --ffc "$FFC_DIR" --cpu 3 --out Stage05/stress_test_results/new-run
+python3 Stage05/stress_test_results/sequence-20261228/original/validated.py --ffc "$FFC_DIR" --cpu 3 --out Stage05/stress_test_results/new-run
 ```
 
 The command exits unsuccessfully on a failed check or limit. Inspect results.json for incomplete runs. The full workload includes 3,333,000,000 measured operations plus 40 million warmup operations.
