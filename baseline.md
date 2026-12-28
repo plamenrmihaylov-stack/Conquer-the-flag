@@ -71,7 +71,7 @@ for setup requirements.
 The [Stage05 results](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/blob/3b0e0a3aba993716a208383b0d9c9fddad48bd08/Stage05/stress_test_results/STRESS_TEST_RESULTS.md)
 report three runs per stress level:
 
-| Operations per run | Mean throughput (million ops/s) | Min | Max | Reported variance |
+| Operations per run | Mean throughput (million ops/s) | Min | Max | Sample CV |
 | --- | ---: | ---: | ---: | ---: |
 | 1 million | 37.45 | 35.75 | 38.70 | 4.07% |
 | 10 million | 38.79 | 37.71 | 39.66 | 2.56% |
@@ -103,13 +103,13 @@ latency samples.
 | 100 million | 28.23 | 31.36 | 31.36 |
 | 1 billion | 30.96 | 31.14 | 31.14 |
 
-### Reported variance
+### Sample CV
 
 Each `#` represents approximately 0.5 percentage points. The report's threshold
 is 5%; only the 100-million-operation level exceeds it.
 
 ```text
-Operations per run   Reported variance
+Operations per run   Sample CV
 1 million            ########        4.07%
 10 million           #####           2.56%
 100 million          #############   6.30%  > 5%
@@ -118,12 +118,12 @@ Operations per run   Reported variance
 
 ## Measurement limitations
 
-The 100-million-operation level exceeded the report's 5% variance threshold.
-The [final report](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/blob/3b0e0a3aba993716a208383b0d9c9fddad48bd08/Stage05/STAGE05_FINAL_REPORT.md)
-instead gives 37.78 million operations/s for the 1-million baseline; its listed
-run values average approximately 37.45. The two Stage05 documents also report
-different variances for some levels. The tables above use the detailed results.
-Resolve these discrepancies before using the results as a regression threshold.
+The [reconciled Stage05 report](Stage05/STAGE05_FINAL_REPORT.md) confirms
+the 37.45 million operations/s baseline. Only the 100-million workload exceeded
+the 5% sample coefficient of variation limit. All mean throughput losses stayed
+within 20%. The runner used throughput as a checksum, so successful completion
+does not establish parsing accuracy. P90 and P99 both select the largest of
+three run averages.
 
 The Stage04 report's stated percentage variance does not match the standard
 deviation calculation shown in that report, so it is not used as a noise floor
