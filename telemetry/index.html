@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFC · CPU samples</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#162b3a;max-width:1190px;margin:auto;padding:4vw 3vw;font:16px/1.5 system-ui}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em}h2{font-size:20px}small,#status,footer{color:#465c71;font-size:14px}section{background:white;border:1px solid #dae0e6;padding:20px;border-radius:14px;margin:16px 0}header,nav,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a{color:#006b66}button,select{padding:9px 12px;background:white;border:1px solid #abbac6;color:inherit;border-radius:8px;font:inherit;cursor:pointer}button:hover{background:#daf5ef}#metrics{font-weight:600;color:#086b65;margin-top:16px}.line{display:grid;grid-template-columns:minmax(110px,1.4fr) 1fr 62px 45px;font:13px monospace;margin:10px 0}.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar{background:#edf3f5;border-radius:3px}.bar i{display:block;background:#047f77;height:14px;border-radius:3px}.num{text-align:right}#graph{display:flex;flex-direction:column-reverse;position:relative;overflow:hidden}.level{height:24px;position:relative}.level button{position:absolute;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font:12px/22px monospace;height:23px;padding:0;border:0;border-right:1px solid white;border-radius:2px;text-align:left}.level button:hover{outline:2px solid #182732;z-index:2}#detail{overflow-wrap:anywhere;font:13px/1.5 monospace;margin-top:14px}footer{overflow-wrap:anywhere}#trend{display:flex;align-items:end;height:95px;gap:4px}#trend i{flex:1;background:#157b79;max-width:40px;min-height:1px} @media(max-width:560px){.line{gap:4px;grid-template-columns:1fr 40px 52px 28px;font-size:12px}section{padding:12px}}
+</style>
+<header><a href="../">← Conquer the Flag</a><span id="status" role="status">Loading samples…</span></header>
+<h1>FFC CPU telemetry</h1>
+<p id="stamp"></p>
+<nav><select id="row" aria-label="Dataset"><option value="random">Random</option><option value="canada">Canada</option><option value="mesh">Mesh</option></select>
+<select id="scope" aria-label="Call path"><option value="all">Full harness</option><option value="ffc">FFC call paths</option></select>
+<button id="refresh">Refresh</button><a id="download" download="ffc-samples.json">Download JSON</a></nav>
+<div id="metrics"></div>
+<section><h2>Functions by self time</h2><p>Each CPU sample counts once toward the innermost recorded frame. Percentages use all samples in the selected scope, including unresolved frames.</p>
+<div id="bars"></div><small id="note"></small></section>
+<section><header><h2>Call stacks</h2><button id="reset">Reset zoom</button></header>
+<p>Read from the bottom up. Width includes callees. Select a frame to zoom. Teal marks FFC, gray marks unresolved frames.</p><div id="graph"></div><div id="detail"></div></section>
+<section><h2>FFC call paths over time</h2><div id="trend"></div><small id="range"></small></section>
+<footer>WSL2 · CPU 3 · GCC Release · perf cpu-clock:u · target 199 Hz · DWARF user stacks. The graph shows sampled CPU activity across the benchmark process. Sample counts do not measure elapsed latency or hardware pipeline slots. FFC scope includes only stacks with a visible FFC symbol. Missing symbols and inlining limit attribution. <p id="sha"></p></footer>
+<script src="dashboard.js"></script></html>
