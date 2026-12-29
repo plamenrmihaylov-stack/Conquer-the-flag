@@ -2,12 +2,12 @@
 
 ## Stage05 stability follow-up · 2026-12-28
 
-**Day 1 passed on both CPUs. Multi-day validation remains incomplete.** This snapshot includes one of three daily stages per CPU. Each subsequent start must be at least 24 hours after the previous one. The scheduler writes locally. Later results require a separate publication.
+**Daily stages in chronological order** — CPU 3 (2/3) pass, pass · CPU 4 (2/3) pass, pass. Multi-day validation remains incomplete.
 
 | CPU | Short-interval sequence | Day 1 maximum workload CV | Daily evidence |
 |---|---|---:|---|
-| 3 | [Failed at 1M and 10M](Stage05/stress_test_results/continuous-20261228/summary.md) | 3.58% | [1 of 3](Stage05/stress_test_results/daily-cpu3-20261228/summary.md) |
-| 4 | [Passed all workloads](Stage05/stress_test_results/continuous-cpu4-20261228/summary.md) | 3.85% | [1 of 3](Stage05/stress_test_results/daily-cpu4-20261228/summary.md) |
+| 3 | [Failed at 1M and 10M](Stage05/stress_test_results/continuous-20261228/summary.md) | 3.58% | [2 of 3](Stage05/stress_test_results/daily-cpu3-20261228/summary.md) |
+| 4 | [Passed all workloads](Stage05/stress_test_results/continuous-cpu4-20261228/summary.md) | 3.85% | [2 of 3](Stage05/stress_test_results/daily-cpu4-20261228/summary.md) |
 
 The [earlier sequence](Stage05/stress_test_results/sequence-20261228/summary.md) used separate processes. The follow-up kept each workload’s warmup and measured trials together. See the [sequence methodology](Stage05/SEQUENCE.md) and [daily scheduler](Stage05/DAILY.md) for the full protocol.
 
