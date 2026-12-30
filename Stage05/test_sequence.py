@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from sequence import evaluate, main
-from validated import LEVELS, summarize
+from validated import LEVELS, PROTOCOL, summarize
 
 
 def stage(day, duration=25, jitter=0):
@@ -97,6 +97,60 @@ class Sequence(unittest.TestCase):
                     main()
                 self.assertEqual(exc.exception.code, 2)
                 self.assertFalse((Path(tmp)/'stage-2').exists())
+
+    def test_next_rejects_legacy_before_running(self):
+        for protocol in (None, 'legacy'):
+            with self.subTest(protocol=protocol), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp)/'stage-1'
+                path.mkdir()
+                run = stage(1)
+                if protocol is not None:
+                    run['protocol'] = protocol
+                (path/'results.json').write_text(json.dumps(run))
+                with patch('sequence.datetime') as dt, patch('sequence.subprocess.run') as execute, \
+                        patch('sequence.digest', return_value='b'), patch('sys.stderr') as stderr, \
+                        patch('sys.argv', ['sequence.py', '--next', '--out', tmp, '--ffc', 'ffc']):
+                    from datetime import datetime, timezone
+                    dt.strptime = datetime.strptime
+                    dt.now.return_value = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+                    with self.assertRaises(SystemExit) as exc:
+                        main()
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertIn('different collection protocol', ''.join(
+                        call.args[0] for call in stderr.write.call_args_list))
+                    execute.assert_not_called()
+                self.assertFalse((Path(tmp)/'stage-2').exists())
+                with patch('builtins.print'), patch('sys.argv', [
+                        'sequence.py', '--report', '--out', tmp]):
+                    self.assertEqual(main(), 2)
+
+    def test_next_accepts_current_protocol(self):
+        def current_stage(day):
+            run = stage(day)
+            run['protocol'] = PROTOCOL
+            for trial in run['trials']:
+                trial['cpu_ns'] = trial['ns'] // 2
+            return run
+
+        def fake(cmd):
+            dest = Path(cmd[-1])
+            dest.mkdir()
+            (dest/'results.json').write_text(json.dumps(current_stage(2)))
+            return type('Result', (), {'returncode': 0})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'stage-1'
+            path.mkdir()
+            (path/'results.json').write_text(json.dumps(current_stage(1)))
+            with patch('sequence.datetime') as dt, patch('sequence.digest', return_value='b'), \
+                    patch('sequence.subprocess.run', side_effect=fake) as execute, patch('builtins.print'), \
+                    patch('sys.argv', ['sequence.py', '--next', '--out', tmp, '--ffc', 'ffc']):
+                from datetime import datetime, timezone
+                dt.strptime = datetime.strptime
+                dt.now.return_value = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+                self.assertEqual(main(), 0)
+                execute.assert_called_once()
+            self.assertEqual(json.loads((Path(tmp)/'sequence.json').read_text())['stages'], 2)
 
 
 if __name__ == '__main__':

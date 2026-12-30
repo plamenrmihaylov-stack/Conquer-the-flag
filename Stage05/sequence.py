@@ -130,6 +130,8 @@ def main():
         if any(g < 86400 for g in result['gaps_seconds']) or (
                 datetime.now(timezone.utc) - start(runs[-1])).total_seconds() < 86400:
             parser.error('daily validation requires at least 24 hours between stage starts')
+        if runs[0].get('protocol', 'legacy') != PROTOCOL:
+            parser.error('cannot resume a sequence with a different collection protocol')
         if args.cpu != runs[0]['core'] or digest(args.ffc / 'ffc.h') != runs[0]['header']:
             parser.error('CPU or header differs from the reference')
     for i in range(len(runs)+1, 4):
