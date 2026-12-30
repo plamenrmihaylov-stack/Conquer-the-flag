@@ -1,0 +1,38 @@
+# ffc-agent-workspace RACE benchmark — 20261228-150702
+# host: workstation  arch: x86_64  cpu: Intel(R) Core(TM) 3 100U
+# compiler: default (cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0)
+# binary: simple_fastfloat_benchmark/build/saved/base03  sha256: b3b443b96b687c48  tag: aa15  pinned: 3
+# ffc-commit: ff899f5
+# fast_float-commit: 46b2fba   fast_float-base(upstream/main): ?
+# canonical row = FIRST 'fastfloat' per section (char from_chars->double), paired with 'ffc'
+
+
+===== random [0,1] =====
+# parsing random numbers
+model: generate random numbers uniformly in the interval [0.0,1.0]
+volume: 100000 floats
+ASCII volume = 2.09808 MB 
+strtod                                  :   302.09 MB/s (+/- 18.7 %)    14.40 Mfloat/s  
+abseil                                  :   722.84 MB/s (+/- 18.2 %)    34.45 Mfloat/s  
+fastfloat                               :  2043.03 MB/s (+/- 19.5 %)    97.38 Mfloat/s  
+ffc                                     :  1950.79 MB/s (+/- 35.9 %)    92.98 Mfloat/s  
+fastfloat                               :  4163.31 MB/s (+/- 28.6 %)    99.22 Mfloat/s  
+# You can also provide a filename (with the -f flag): it should contain one string per line corresponding to a number
+
+===== canada.txt =====
+# read 111126 lines 
+ASCII volume = 1.93374 MB 
+strtod                                  :   218.90 MB/s (+/- 8.9 %)    12.58 Mfloat/s  
+abseil                                  :   760.61 MB/s (+/- 12.1 %)    43.71 Mfloat/s  
+fastfloat                               :  1895.60 MB/s (+/- 14.5 %)   108.93 Mfloat/s  
+ffc                                     :  1922.81 MB/s (+/- 29.4 %)   110.50 Mfloat/s  
+fastfloat                               :  3166.10 MB/s (+/- 21.9 %)    90.97 Mfloat/s  
+
+===== mesh.txt =====
+# read 73019 lines 
+ASCII volume = 0.536009 MB 
+strtod                                  :   201.38 MB/s (+/- 6.5 %)    27.43 Mfloat/s  
+abseil                                  :   400.62 MB/s (+/- 6.1 %)    54.58 Mfloat/s  
+fastfloat                               :  1785.37 MB/s (+/- 8.8 %)   243.22 Mfloat/s  
+ffc                                     :  1872.50 MB/s (+/- 12.0 %)   255.09 Mfloat/s  
+fastfloat                               :  2656.07 MB/s (+/- 7.8 %)   180.91 Mfloat/s  

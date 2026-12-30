@@ -1,0 +1,8 @@
+dataset        parser     baseline candidate  change %  A/A %  baseline spread %  candidate spread %
+random [0,1]   ffc          2239.8    2139.3     -4.49   0.65              18.28               10.58
+random [0,1]   fastfloat    2523.6    2517.2     -0.25   6.84              16.16                7.09
+canada.txt     ffc          1915.0    1909.2     -0.30  10.15              12.56                6.58
+canada.txt     fastfloat    1988.9    2001.9     +0.66   6.87              10.80                5.89
+mesh.txt       ffc          1986.3    1974.0     -0.62   7.38               6.78                3.67
+mesh.txt       fastfloat    1872.3    1871.4     -0.05   0.26               4.95                4.48
+REJECT — identical baseline and candidate binary hashes, random [0,1] ffc must gain at least 2% and exceed A/A

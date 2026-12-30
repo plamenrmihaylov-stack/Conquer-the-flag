@@ -1,0 +1,15 @@
+{
+  "status": "unavailable",
+  "cpu": 4,
+  "scope": "cpu-wide",
+  "slot_medians_pct": {
+    "Frontend_Bound": null,
+    "Bad_Speculation": null,
+    "Backend_Bound": null,
+    "Retiring": null
+  },
+  "cpu_model": "Intel(R) Core(TM) 3 100U",
+  "siblings": "4-5",
+  "pmus": [],
+  "reason": "CPU PMU missing or CPU-wide cycles unavailable, see probe.txt"
+}

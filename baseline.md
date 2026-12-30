@@ -1,8 +1,65 @@
 # Redis FFC performance baseline
 
-Historical results reported on **2026-12-27**. These are not new measurements
-or production guarantees. Compare future measurements only with the same
-workload, build, hardware, and measurement method.
+## Stage05 stability follow-up · 2026-12-28
+
+**Daily stages in chronological order** — CPU 3 (3/3) pass, pass, pass · CPU 4 (3/3) pass, pass, pass. All six stages are available. See each CPU summary for the cross-stage verdict.
+
+| CPU | Short-interval sequence | Day 1 maximum workload CV | Daily evidence |
+|---|---|---:|---|
+| 3 | [Failed at 1M and 10M](Stage05/stress_test_results/continuous-20261228/summary.md) | 3.58% | [3 of 3](Stage05/stress_test_results/daily-cpu3-20261228/summary.md) |
+| 4 | [Passed all workloads](Stage05/stress_test_results/continuous-cpu4-20261228/summary.md) | 3.85% | [3 of 3](Stage05/stress_test_results/daily-cpu4-20261228/summary.md) |
+
+The [earlier sequence](Stage05/stress_test_results/sequence-20261228/summary.md) used separate processes. The follow-up kept each workload’s warmup and measured trials together. See the [sequence methodology](Stage05/SEQUENCE.md) and [daily scheduler](Stage05/DAILY.md) for the full protocol.
+
+## Stage05 checked stress test · 2026-12-28
+
+**All four workloads passed** the 5% sample coefficient of variation (CV) limit and the 20% mean throughput loss limit. The reference was 41.35 million operations/s at one million operations. Loss uses the unrounded reference mean.
+
+| Operations per run | Mean million ops/s | Sample CV | Throughput loss | Verdict |
+|---|---:|---:|---:|---|
+| 1 million | 41.35 | 0.54% | 0.00% | Pass |
+| 10 million | 40.56 | 0.97% | 1.91% | Pass |
+| 100 million | 40.64 | 0.37% | 1.71% | Pass |
+| 1 billion | 40.58 | 0.34% | 1.86% | Pass |
+
+The 12 measured runs covered 3,333,000,000 operations on an Intel Core 3 100U under WSL2, pinned to CPU 3 with GCC 15.2 and ffc `ff899f5`. Each workload had a separate 10-million-operation warmup followed by three measured trials. The runner checks parser status, full input consumption and the value of each parse against a precomputed `strtod` reference for ten fixed strings.
+
+The 100-million workload recorded **0.37% CV** in this session. The [historical Stage05 test](#stage05-stress-test-reference) recorded 6.30% and failed. The revised runner adds validation, precomputes string lengths and uses a fixed warmup. These changes prevent attributing the difference to a parser speedup or concluding that variability is resolved across sessions.
+
+[Checked report](Stage05/CHECKED_RUN.md) · [Raw trials and hashes](Stage05/stress_test_results/checked-20261228/results.json) · [Runner](Stage05/validated.py) · [C source](Stage05/validated.c) · [Tests](Stage05/test_validated.py)
+
+## CX-04 parser throughput · 2026-12-28
+
+FFC led on mesh in 17 of 18 runs. The median paired advantage was **5.37%**. On random, fast_float led in 17 of 18 runs. Canada had the smallest median gap.
+
+The study recorded 108 measurements from 18 runs of one executable on an Intel Core 3 100U, x86_64 WSL2, pinned to CPU 3. GCC 15.2 Release used `-O3 -march=native -DFFC_ROUNDS_TO_NEAREST`. Parser revisions were ffc `ff899f5` and fast_float `46b2fba`. The control uses the first fastfloat row (char input).
+
+| Dataset | Parser | Median MB/s | Million floats/s | A/A spread % | Late vs early % |
+|---|---|---:|---:|---:|---:|
+| random | ffc | 2468.0 | 117.63 | 24.58 | -16.01 |
+| random | fastfloat | 2761.9 | 131.64 | 28.42 | -9.59 |
+| canada | ffc | 2088.0 | 119.99 | 14.59 | -11.53 |
+| canada | fastfloat | 2106.1 | 121.03 | 17.30 | -11.45 |
+| mesh | ffc | 2010.3 | 273.86 | 21.65 | -12.66 |
+| mesh | fastfloat | 1896.4 | 258.35 | 14.45 | -12.67 |
+
+The paired difference is the median of `100 × (ffc / fastfloat − 1)` calculated within each run. Positive values favor FFC.
+
+| Dataset | Median paired ffc difference | Range % | Runs with ffc ahead |
+|---|---:|---:|---:|
+| random | -10.52% | -16.02–1.42 | 1/18 |
+| canada | -3.67% | -6.79–5.69 | 3/18 |
+| mesh | +5.37% | -2.59–9.07 | 17/18 |
+
+**Stability matters.** A/A spread is the range divided by the median, expressed as a percentage. Late vs early compares the final six runs with the first six. Both parsers slowed on every dataset. Random FFC spread reached 24.58% across all runs, although one three-run block measured just 1.06%. Measure a fresh A/A floor for each candidate session. Hardware cycle counters were unavailable, so the cause of the slowdown remains unknown.
+
+[Run chart](experiments/EXP-CX-04/throughput.svg) · [CSV](experiments/EXP-CX-04/runs.csv) · [Raw logs](experiments/EXP-CX-04/bench-results/) · [Method and reproduction](experiments/EXP-CX-04/README.md)
+
+The [three-run CX-02 baseline](experiments/EXP-CX-02/baseline.md) and [CX-03 candidate review](experiments/EXP-CX-03/report.md) remain available. CX-03 used identical executables and demonstrated no optimization gain.
+
+## Historical benchmarks · 2026-12-27
+
+Stage04 and Stage05 used different workloads and harnesses from CX-04. Keep their operations-per-second results separate from the parser measurements above.
 
 | Stage | Workload | Reported mean throughput | Scope |
 | --- | --- | ---: | --- |
@@ -42,7 +99,7 @@ for setup requirements.
 The [Stage05 results](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/blob/3b0e0a3aba993716a208383b0d9c9fddad48bd08/Stage05/stress_test_results/STRESS_TEST_RESULTS.md)
 report three runs per stress level:
 
-| Operations per run | Mean throughput (million ops/s) | Min | Max | Reported variance |
+| Operations per run | Mean throughput (million ops/s) | Min | Max | Sample CV |
 | --- | ---: | ---: | ---: | ---: |
 | 1 million | 37.45 | 35.75 | 38.70 | 4.07% |
 | 10 million | 38.79 | 37.71 | 39.66 | 2.56% |
@@ -74,13 +131,13 @@ latency samples.
 | 100 million | 28.23 | 31.36 | 31.36 |
 | 1 billion | 30.96 | 31.14 | 31.14 |
 
-### Reported variance
+### Sample CV
 
 Each `#` represents approximately 0.5 percentage points. The report's threshold
 is 5%; only the 100-million-operation level exceeds it.
 
 ```text
-Operations per run   Reported variance
+Operations per run   Sample CV
 1 million            ########        4.07%
 10 million           #####           2.56%
 100 million          #############   6.30%  > 5%
@@ -89,12 +146,12 @@ Operations per run   Reported variance
 
 ## Measurement limitations
 
-The 100-million-operation level exceeded the report's 5% variance threshold.
-The [final report](https://github.com/plamenrmihaylov-stack/Conquer-the-flag/blob/3b0e0a3aba993716a208383b0d9c9fddad48bd08/Stage05/STAGE05_FINAL_REPORT.md)
-instead gives 37.78 million operations/s for the 1-million baseline; its listed
-run values average approximately 37.45. The two Stage05 documents also report
-different variances for some levels. The tables above use the detailed results.
-Resolve these discrepancies before using the results as a regression threshold.
+For the December 27 protocol, the [reconciled Stage05 report](Stage05/STAGE05_FINAL_REPORT.md) confirms
+the 37.45 million operations/s baseline. Only the 100-million workload exceeded
+the 5% sample coefficient of variation limit. All mean throughput losses stayed
+within 20%. The runner used throughput as a checksum, so successful completion
+does not establish parsing accuracy. P90 and P99 both select the largest of
+three run averages.
 
 The Stage04 report's stated percentage variance does not match the standard
 deviation calculation shown in that report, so it is not used as a noise floor

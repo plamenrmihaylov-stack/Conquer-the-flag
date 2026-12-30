@@ -1,0 +1,109 @@
+run,dataset,parser,MB/s,Mfloat/s
+1,"random [0,1]",ffc,2515.81,119.91
+1,"random [0,1]",fastfloat,2768.8,131.97
+1,canada.txt,ffc,2104.15,120.92
+1,canada.txt,fastfloat,2178.1,125.17
+1,mesh.txt,ffc,2161.05,294.39
+1,mesh.txt,fastfloat,2049.09,279.14
+2,"random [0,1]",ffc,2489.15,118.64
+2,"random [0,1]",fastfloat,2454.18,116.97
+2,canada.txt,ffc,2103.24,120.87
+2,canada.txt,fastfloat,2195.84,126.19
+2,mesh.txt,ffc,2011.62,274.04
+2,mesh.txt,fastfloat,1914.08,260.75
+3,"random [0,1]",ffc,2504.0,119.35
+3,"random [0,1]",fastfloat,2764.31,131.75
+3,canada.txt,ffc,2084.87,119.81
+3,canada.txt,fastfloat,1972.7,113.36
+3,mesh.txt,ffc,2146.78,292.45
+3,mesh.txt,fastfloat,2048.42,279.05
+4,"random [0,1]",ffc,2493.28,118.84
+4,"random [0,1]",fastfloat,2762.87,131.69
+4,canada.txt,ffc,2102.68,120.83
+4,canada.txt,fastfloat,2177.56,125.14
+4,mesh.txt,ffc,2168.23,295.37
+4,mesh.txt,fastfloat,2059.37,280.54
+5,"random [0,1]",ffc,2509.12,119.59
+5,"random [0,1]",fastfloat,2765.21,131.8
+5,canada.txt,ffc,2097.32,120.53
+5,canada.txt,fastfloat,2174.96,124.99
+5,mesh.txt,ffc,2146.23,292.38
+5,mesh.txt,fastfloat,2047.07,278.87
+6,"random [0,1]",ffc,2472.04,117.82
+6,"random [0,1]",fastfloat,2760.97,131.59
+6,canada.txt,ffc,2104.17,120.92
+6,canada.txt,fastfloat,2190.9,125.9
+6,mesh.txt,ffc,2167.08,295.21
+6,mesh.txt,fastfloat,2053.93,279.8
+7,"random [0,1]",ffc,2509.55,119.61
+7,"random [0,1]",fastfloat,2769.07,131.98
+7,canada.txt,ffc,2108.66,121.18
+7,canada.txt,fastfloat,2187.89,125.73
+7,mesh.txt,ffc,2011.13,273.97
+7,mesh.txt,fastfloat,1881.03,256.25
+8,"random [0,1]",ffc,2472.28,117.84
+8,"random [0,1]",fastfloat,2764.42,131.76
+8,canada.txt,ffc,2109.88,121.25
+8,canada.txt,fastfloat,2181.39,125.36
+8,mesh.txt,ffc,2020.88,275.3
+8,mesh.txt,fastfloat,1911.83,260.44
+9,"random [0,1]",ffc,2467.64,117.61
+9,"random [0,1]",fastfloat,2759.7,131.53
+9,canada.txt,ffc,2105.7,121.01
+9,canada.txt,fastfloat,2189.57,125.83
+9,mesh.txt,ffc,2175.35,296.34
+9,mesh.txt,fastfloat,2049.06,279.14
+10,"random [0,1]",ffc,2380.23,113.45
+10,"random [0,1]",fastfloat,2762.22,131.65
+10,canada.txt,ffc,2091.17,120.17
+10,canada.txt,fastfloat,2198.38,126.33
+10,mesh.txt,ffc,2009.44,273.74
+10,mesh.txt,fastfloat,1913.18,260.63
+11,"random [0,1]",ffc,2468.32,117.65
+11,"random [0,1]",fastfloat,2761.67,131.63
+11,canada.txt,ffc,2012.96,115.68
+11,canada.txt,fastfloat,2037.22,117.07
+11,mesh.txt,ffc,1850.88,252.14
+11,mesh.txt,fastfloat,1793.42,244.31
+12,"random [0,1]",ffc,1909.21,91.0
+12,"random [0,1]",fastfloat,1984.57,94.59
+12,canada.txt,ffc,1841.85,105.85
+12,canada.txt,fastfloat,1834.08,105.4
+12,mesh.txt,ffc,1954.72,266.29
+12,mesh.txt,fastfloat,1834.92,249.97
+13,"random [0,1]",ffc,2399.1,114.35
+13,"random [0,1]",fastfloat,2768.55,131.96
+13,canada.txt,ffc,1885.46,108.35
+13,canada.txt,fastfloat,1959.24,112.59
+13,mesh.txt,ffc,1981.96,270.0
+13,mesh.txt,fastfloat,1817.08,247.54
+14,"random [0,1]",ffc,2173.36,103.59
+14,"random [0,1]",fastfloat,2587.26,123.32
+14,canada.txt,ffc,1817.96,104.47
+14,canada.txt,fastfloat,1950.3,112.08
+14,mesh.txt,ffc,1896.87,258.4
+14,mesh.txt,fastfloat,1788.67,243.67
+15,"random [0,1]",ffc,1950.79,92.98
+15,"random [0,1]",fastfloat,2043.03,97.38
+15,canada.txt,ffc,1922.81,110.5
+15,canada.txt,fastfloat,1895.6,108.93
+15,mesh.txt,ffc,1872.5,255.09
+15,mesh.txt,fastfloat,1785.37,243.22
+16,"random [0,1]",ffc,2023.91,96.46
+16,"random [0,1]",fastfloat,2409.99,114.87
+16,canada.txt,ffc,1835.48,105.48
+16,canada.txt,fastfloat,1906.56,109.56
+16,mesh.txt,ffc,1873.9,255.28
+16,mesh.txt,fastfloat,1821.47,248.13
+17,"random [0,1]",ffc,1955.03,93.18
+17,"random [0,1]",fastfloat,2243.75,106.94
+17,canada.txt,ffc,1805.28,103.74
+17,canada.txt,fastfloat,1905.42,109.5
+17,mesh.txt,ffc,1740.09,237.05
+17,mesh.txt,fastfloat,1786.38,243.35
+18,"random [0,1]",ffc,2430.95,115.87
+18,"random [0,1]",fastfloat,2769.53,132.0
+18,canada.txt,ffc,1887.19,108.45
+18,canada.txt,fastfloat,1980.92,113.84
+18,mesh.txt,ffc,1888.57,257.27
+18,mesh.txt,fastfloat,1789.51,243.78

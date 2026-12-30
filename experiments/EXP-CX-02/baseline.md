@@ -1,5 +1,7 @@
 # Local baseline only, 2026-12-28
 
+For the newer 18-run study, see the [CX-04 baseline](../../baseline.md) and [108 measurements](../EXP-CX-04/runs.csv). The original CX-02 figures follow.
+
 Three runs of benchmark-CX02 on Intel Core 3 100U x86_64 CPU 3, GCC 15.2 Release, initial load 1.22. Raw logs in bench-results. No candidate or optimization round.
 
 cpu-perf library_status reported list d347f68e430b, 245/291 indexed. ask on pinned three-run variability with GCC release output returned a Hyperscan match without specific guidance. Used the workspace A/A range divided by median. High random and canada spread limits small comparisons.
