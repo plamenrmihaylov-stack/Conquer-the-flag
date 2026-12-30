@@ -1,12 +1,60 @@
 {
-  "stages": 2,
+  "stages": 3,
   "gaps_seconds": [
-    87735.0
+    87735.0,
+    88199.0
   ],
-  "status": "incomplete",
-  "scope": "partial",
+  "status": "fail",
+  "scope": "multi-day",
   "failed_workloads_by_stage": [
     [],
+    [],
     []
+  ],
+  "workloads": [
+    {
+      "operations": 1000000,
+      "means_mops": [
+        41.70654507825205,
+        41.18097768838611,
+        41.825405273771295
+      ],
+      "across_stage_cv_pct": 0.824943943599944,
+      "worst_loss_vs_first_pct": 1.2601556635291735,
+      "passed": true
+    },
+    {
+      "operations": 10000000,
+      "means_mops": [
+        40.59735607861482,
+        41.80045402471177,
+        41.807417067644245
+      ],
+      "across_stage_cv_pct": 1.6826047407527078,
+      "worst_loss_vs_first_pct": -2.963488419706951,
+      "passed": true
+    },
+    {
+      "operations": 100000000,
+      "means_mops": [
+        40.5144081350329,
+        41.592476446672805,
+        41.728434749164485
+      ],
+      "across_stage_cv_pct": 1.6113828202972809,
+      "worst_loss_vs_first_pct": -2.660950415582389,
+      "passed": true
+    },
+    {
+      "operations": 1000000000,
+      "means_mops": [
+        37.95693969954797,
+        41.60562368061131,
+        41.79950085675439
+      ],
+      "across_stage_cv_pct": 5.351032440800849,
+      "worst_loss_vs_first_pct": -9.612692724821509,
+      "passed": false
+    }
   ]
 }
