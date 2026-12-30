@@ -87,7 +87,7 @@ def main():
             reports[str(cpu)] = info
             codes.append(code)
             print(cpu,info['status'],info.get('reason',''))
-        result = next((c for c in (2,1,3) if c in codes),0)
+        result = next((c for c in (2,3,1) if c in codes),0)
         summary = dict(start_utc=now,cpus=reports,exit_code=result)
         (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         (run/'latest.tmp').write_text((run/'summary.json').read_text())

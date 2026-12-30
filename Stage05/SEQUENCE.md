@@ -8,7 +8,7 @@ Run on the same Linux host with a tested FFC header, GCC, Python 3.10+ and an av
 | 2 | Repeat the complete reference protocol | At least 24 hours after stage 1 starts | Immediately after stage 1 ends |
 | 3 | Confirm repeatability against both earlier stages | At least 24 hours after stage 2 starts | 30 seconds after stage 2 ends |
 
-The current protocol, `same-process-v2`, keeps the warmup and all three trials for each workload in one process. It resets the sum and both timers before each trial and writes output after the last trial. The old runner started separate processes. The [original runner](stress_test_results/sequence-20261228/original/) is retained to reproduce older results. Do not mix protocols in one sequence.
+The current protocol, `same-process-v2`, keeps the warmup and all three trials for each workload in one process. It resets the sum and both timers before each trial and writes output after the last trial. The old runner started separate processes. The [original runner](stress_test_results/sequence-20261228/original/) is retained to reproduce older results. Do not mix protocols in one sequence. Legacy sequences can be reported but cannot be resumed with the current runner.
 
 The gate still uses elapsed nanoseconds (`ns`). Process CPU nanoseconds (`cpu_ns`) are diagnostic only. The CPU clock wraps the wall-clock measurement, so a small positive excess is possible. Small differences between the clocks cannot rule out host scheduling or frequency changes under WSL2.
 
