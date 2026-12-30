@@ -57,3 +57,11 @@ On hybrid CPUs set --group core or --group atom according to the verified PMU ty
 Inspect status.json, affinity.txt, stdout, stderr, export.json and noise.json. A screen with no flags returns 0, review returns 1, invalid windows return 2 and unavailable or unsuccessful collection returns 3. Inspect raw stderr for multiplexing and tool warnings before accepting any interpretation. Keep private paths and raw data local. The scheduled daily jobs do not launch this collector.
 
 The installed library passed an integration test with synthetic CSV and a simulated command. Live collection still requires hardware verification. The cpu-perf follow-up ask included both perf errors, kernel and WSL versions. It surfaced pmu-tools and the Linux perf tutorial. The direct device checks establish the current blocker.
+
+## Automated hardware checks · 30 December 2026
+
+The local user timer `ffc-pipeline.timer` checks CPUs 3 and 4 sequentially at 04:35 local time while WSL is available. It uses the Stage05 daily lock. The first run found no CPU PMU on either core. Both sets of four slot shares remain unavailable. The cpu-perf library at d347f68e430b had 248/291 sources indexed. The query with the unsupported cycles error surfaced perf_event_open documentation. The decision to skip collection follows the actual failed probes.
+
+Run `systemctl --user start ffc-pipeline.service` for a manual check. Inspect `~/.local/state/ffc-pipeline/latest.json` and the corresponding UTC directory for probe errors and capture files. The service returns 0 for clean measurements, 1 for review, 2 for setup or capture errors, 3 for unavailable hardware and 4 for a busy lock. Nonzero codes appear as failed in systemd. The timer remains scheduled. Disable it with `systemctl --user disable --now ffc-pipeline.timer`.
+
+When probes succeed the wrapper checks the December 28 sequence's Day 3 source, header, flags and rebuilt executable hash, then runs the collector described above. The new measurements are independent of the completed daily stages. The pipeline check makes no changes to their verdicts.
